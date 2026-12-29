@@ -1,0 +1,594 @@
+\documentclass[11pt]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={Span lengths in scale-invariant random spatial networks need not grow linearly},pdfauthor={Yitzchak Shmalo}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Pb}{\mathbb{P}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\len}{\operatorname{len}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\Rt}{\mathcal R}
+\newcommand{\Nw}{\mathcal N}
+\newcommand{\Tr}{\mathcal T}
+
+\numberwithin{equation}{section}
+\raggedbottom
+
+\title[Span lengths in random spatial networks]{Span lengths in scale-invariant random spatial networks need not grow linearly}
+
+\author{Yitzchak Shmalo}
+\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership). \textit{E-mail}: \texttt{yitzchak.shmalo@mail.huji.ac.il}}
+
+\makeatletter
+\def\@settitle{\begin{center}\baselineskip17\p@\relax\bfseries\Large\@title\end{center}}
+\def\section{\@startsection{section}{1}\z@{.7\linespacing\@plus\linespacing}{.5\linespacing}{\normalfont\large\bfseries\centering}}
+\makeatother
+\begin{document}
+
+\date{29 December 2026}
+\begin{abstract}
+A scale-invariant random spatial network gives a random route between any two points of the plane, with a law invariant under translations, rotations and scaling. In such a network let $\ell$ be the mean length per unit area of the routes between the points of a Poisson process of unit rate. Aldous posed the problem of proving that the union of the routes joining $k$ uniform random points of a square of area $k$ has mean length asymptotic to $\ell k$. We construct a network that satisfies his axioms and for which this mean length is at least a constant times $k^{3/2}/(\log k)^3$, so some extra assumption is needed. The network is ergodic under rotations and dilations, so it is not a mixture of other networks with these invariances. In squares of a random hierarchical grid, two disjoint trees of roads are joined only near one corner. A few nearby points see different trees, and the route between them makes a long detour on roads used by other routes.
+\end{abstract}
+
+\maketitle
+\markboth{SPAN LENGTHS IN RANDOM SPATIAL NETWORKS}{SPAN LENGTHS IN RANDOM SPATIAL NETWORKS}
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The question}
+Aldous~\cite{Aldous} introduced scale-invariant random spatial networks (SIRSNs) as models of road networks; see also Aldous and Ganesan~\cite{AG}. A SIRSN assigns to every two points $z,z'$ of the plane a random route $\Rt(z,z')$. We recall the definition from~\cite[Section~2.2]{Aldous}. A route is a path from $z$ to $z'$ of finite length without self-intersections, made of straight segments that can accumulate only at $z$ and $z'$, and $\Rt(z',z)$ is the reversal of $\Rt(z,z')$. The following is required.
+\begin{enumerate}
+\item[(A1)] If two routes meet at two points, they coincide between these points.
+\item[(A2)] The laws of the finite families of routes are consistent, depend measurably on the endpoints, and are invariant under translations, rotations and scaling.
+\item[(A3)] The length $D_1$ of the route between two points at distance $1$ satisfies $1<\E D_1<\infty$.
+\item[(A4)] For $\lambda>0$ let $\Xi(\lambda)$ be a Poisson process of intensity $\lambda$, increasing in $\lambda$ and independent of the routes. Remove from each route between two points of $\Xi(\lambda)$ the discs of radius $1$ about its endpoints, and take the union of what is left of all these routes. Its mean length per unit area has a finite limit $p(1)$ as $\lambda\to\infty$.
+\end{enumerate}
+For $z_1,\dots,z_k\in\R^2$ let $\spn(z_1,\dots,z_k)$ be the union of the routes $\Rt(z_i,z_j)$. Let $\ell$ be the mean length per unit area of the union of the routes between the points of $\Xi(1)$. It is finite, since $\ell\le2p(1)$~\cite[Lemma~20]{Aldous}.
+
+The following problem is quoted from the arXiv version of~\cite{Aldous}, arXiv:1204.0817v1, where it is in Section~8.4.3 and has number~35.
+\begin{quote}
+``The following (intuitively obvious) claim seems curiously hard to prove; the difficulty lies in showing that the spanning subnetwork does not have (necessarily with low probability) huge length a long way away from the square.
+
+\textbf{Open Problem 35} Take $k$ uniform random points $Z_1,\dots,Z_k$ in a square of area $k$ and consider the length $\len[\spn(Z_1,\dots,Z_k)]$ of the spanning subnetwork random network $\spn(Z_1,\dots,Z_k)$. Prove
+\[
+\E\len[\spn(Z_1,\dots,Z_k)]\sim\ell k\quad\text{as }k\to\infty.\text{''}
+\]
+\end{quote}
+The journal version~\cite{Aldous} is later and states the problem as Open Problem~9. Our earlier paper~\cite{ShmRoads} repeats it as the question under what extra assumptions, if any, the relation holds. Theorem~\ref{thm:main} disproves the assertion of the arXiv version, and it shows that the axioms of that version alone do not suffice.
+Here $\sim$ means that the ratio of the two sides tends to $1$, and a segment that lies on several routes is counted once. No assumption beyond the definition of a SIRSN is made. We refer to the asymptotic statement as \emph{the relation}.
+
+\subsection{The answer}
+We say that a network is \emph{ergodic} under a group $G$ of similarities if every event $A$ that is determined by the routes and satisfies $\Pb(A\,\triangle\,gA)=0$ for all $g\in G$ has probability $0$ or $1$. Here $gA$ is the image of $A$ under $g$, and $\triangle$ is the symmetric difference.
+
+\begin{theorem}\label{thm:main}
+There are a SIRSN $\Nw$ and a constant $c>0$ with the following properties.
+\begin{enumerate}
+\item[(i)] If $Z_1,\dots,Z_k$ are independent and uniform in a square of area $k$, and independent of $\Nw$, then
+\[
+\E\len\spn(Z_1,\dots,Z_k)\ \ge\ \frac{c\,k^{3/2}}{(\log k)^3}\qquad\text{for all }k\ge2 .
+\]
+\item[(ii)] $\Nw$ is ergodic under the group generated by the rotations and dilations about the origin.
+\end{enumerate}
+\end{theorem}
+
+So $k^{-1}\E\len\spn(Z_1,\dots,Z_k)\to\infty$, and the relation does not follow from the axioms. Part~(ii) excludes an explanation by mixtures. If $\Nw_1,\Nw_2,\dots$ are SIRSNs and $q_i$ are weights for which $\sum_iq_i\E D_1$ and $\sum_iq_i\,p(1)$ are finite, with $D_1$ and $p(1)$ taken in $\Nw_i$, the mixture $\sum_iq_i\Nw_i$ is a SIRSN too, so an example could be a mixture of networks each of which satisfies the relation. But an invariant law $P$ that is ergodic is not a mixture $aP_1+(1-a)P_2$, $0<a<1$, of two different invariant laws. Indeed the density of $P_1$ with respect to $P$ is an invariant function of the network, so it is constant by ergodicity, and $P_1=P$.
+
+\subsection{Why the relation fails}\label{sec:heur}
+Take a square $V$ divided into $b\times b$ cells, where $b$ is large, and put $J=b^{1/4}$. The roads that separate the cells form two disjoint trees, which run through all of $V$ and are joined only near one corner (Figure~\ref{fig:trees}). All other connections between them carry a toll that is too high for routes inside $V$. A typical cell touches both trees, and two typical cells near each other are joined by a short route. A fraction of about $1/J$ of the cells touches the first tree only, and a similar fraction touches the second tree only. A route between two cells of different kinds passes through the corner, so its length is of the order of $b$ cells.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.47]
+\definecolor{tg}{gray}{0.6}
+\draw[line width=4.5pt,black!18,line cap=round,line join=round] (11,7)--(12,7)--(12,1)--(1,1)--(1,15)--(8,15)--(8,10)--(10,10);
+\fill[black!55] (10,7) rectangle (11,8);
+\fill[black!22] (10,9) rectangle (11,10);
+\draw[thin] (0,0) rectangle (16,16);
+\foreach \i in {1,...,15}{
+ \draw[very thin,black!45] (\i,0)--(\i,1) (\i,15)--(\i,16) (0,\i)--(1,\i) (15,\i)--(16,\i);}
+\draw[line width=1.1pt,tg] (1,15)--(15,15);
+\foreach \x in {1,15} \draw[line width=1.1pt,tg] (\x,2)--(\x,15);
+\draw[line width=1.1pt,tg] (8,2)--(8,15);
+\foreach \y in {2,5,6,9,10,13,14}{
+ \draw[line width=.6pt,tg] (1,\y)--(3,\y) (5,\y)--(11,\y) (13,\y)--(15,\y);}
+\draw[line width=1.1pt,black] (1,1)--(15,1);
+\foreach \x in {4,12} \draw[line width=1.1pt,black] (\x,1)--(\x,14);
+\foreach \y in {3,4,7,8,11,12}{
+ \draw[line width=.6pt,black] (2,\y)--(7,\y) (9,\y)--(14,\y);}
+\draw[line width=1.1pt,black,densely dotted] (1,1)--(1,2);
+\end{tikzpicture}
+\caption{The case $b=16$, $J=2$. One tree is black and the other is grey. They are joined only by the dotted edge at the lower left. Thin lines lead to the boundary of $V$. Edges with a toll are not drawn. The dark cell touches only the black tree and the light cell only the grey one. The shaded path joins them without a toll.}\label{fig:trees}
+\end{figure}
+
+Such a pair of cells is at distance at least about $J$ cells, and two points at this distance form such a pair with probability at most a constant times $1/J$. The ratio of length to distance is $b/J$, so these pairs contribute at most about $b/J^2=b^{1/2}$ to $\E D_1$. They add little to $p(1)$, because the long route follows the main roads of the two trees, which other routes use anyway. Now take $k$ of the order of $J$ and a square of side $J$ cells. It contains $J^2$ cells, and about $J$ of them are of each of the two kinds, so with probability bounded below some of the $k$ uniform points are in cells of the first kind and some in cells of the second kind. The span then contains a route of length $b$ cells. Since $k^{1/2}$ corresponds to $J$ cells, its length divided by $k$ is of order $(b/J)k^{-1/2}\approx b/J^{3/2}=b^{5/8}$.
+
+So $k$ points contain a bad pair much more often than two points form one. If squares with parameter $b$ appear in the hierarchy with a frequency slightly below $b^{-1/2}$, then $\E D_1$ and $p(1)$ stay finite, and $k^{-1}\E\len\spn(Z_1,\dots,Z_k)$ is at least of order $b^{1/8}\approx k^{1/2}$ up to logarithms. In $\Nw$ the number $b$ is chosen at random, independently for each level of the grid, so that one network serves all large values of $k$. The obstacle is the one named by Aldous in the quotation, a huge length far from the square with low probability.
+
+\subsection{What was known}\label{sec:known}
+Aldous~\cite[Section~3]{Aldous} constructed the first SIRSN, the binary hierarchy model, in which routes are quickest paths on a dyadic grid whose lines have speeds depending on their level, with a random origin, direction and scale. He proposed a second construction from Poisson lines with random speeds, after his work with Kendall~\cite{AK} on short networks made from Poisson lines. Kendall~\cite{Kendall} constructed the corresponding random metric, and Kahn~\cite{Kahn} proved that its geodesics form a SIRSN in every dimension. Blanc~\cite{Blanc} studied the fractal properties of this metric, and Blanc, Curien and Kahn~\cite{BCK} the structure of its geodesics in the plane. Kendall~\cite{KendallRRF} studied random flights on the Poisson line SIRSN.
+
+Two earlier papers of the author concern the relation. In~\cite{ShmSpan} it is proved for the planar Poisson line SIRSN with every speed exponent $\gamma>2$, together with the lower bound
+\[
+\liminf_{k\to\infty}k^{-1}\E\len\spn(Z_1,\dots,Z_k)\ge\ell
+\]
+for every SIRSN~\cite[Proposition~3.1]{ShmSpan}. By~\cite[Theorem~3.1 and Corollary~3.2]{ShmRoads}, in every SIRSN the relation is equivalent to the statement that, for some $D(k)=o(k)$, the part of the span at distance at least $D(k)$ from the square has mean length $o(k)$, and $\E D_1^4<\infty$ is sufficient. This covers the binary hierarchy model, in which $D_1$ is bounded. The network $\Nw$ satisfies the lower bound and the equivalence, and violates both sides of the equivalence. The proof for the Poisson lines uses that all routes between points of the unit square stay in the disc of radius $r$ about its centre with probability $1-O(r^{-a})$ for some $a>1$. In $\Nw$ this is false for every $a>1$, by Remark~\ref{rem:sup}. So to the question of~\cite{ShmRoads}, under what extra assumptions the relation holds, Theorem~\ref{thm:main} answers in part: some assumption is needed, and that (A3) and (A4), which bound only first moments, are not enough.
+
+The network $\Nw$ is built, as in the binary hierarchy model, from a random hierarchical grid with a random origin, direction and scale, and its routes are paths of least cost. The binary hierarchy model does not have the two trees in each box, the tolls, a charge for entering and leaving boxes, which controls the routes in place of speeds, or the random ratio between consecutive scales.
+
+\subsection{Organization}
+Section~\ref{sec:constr} constructs the grid, the trees and the costs, for a general law of the ratio between consecutive scales. Section~\ref{sec:routes} shows that a route between two points stays in the smallest box around both and never returns to a box that it has left. This gives uniqueness, (A1) and explicit bounds for the lengths. Section~\ref{sec:axioms} proves the other axioms and the ergodicity. Section~\ref{sec:span} proves the lower bound in Theorem~\ref{thm:main}, and Section~\ref{sec:open} contains open problems. Table~\ref{tab:steps} lists the steps of the proof, and the notation is collected at the end of the paper.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{ll}
+Step & Where\\\hline
+The two trees in a box & Lemma~\ref{lem:trees}\\
+An excursion into a box is never cheaper than its boundary & Lemma~\ref{lem:exc}\\
+Cheap paths from a point to the boundary of a box & Lemma~\ref{lem:desc}\\
+Routes exist, are unique and stay in the smallest common box & Proposition~\ref{prop:route}\\
+Bounds for the length of a route & \eqref{eq:len} and~\eqref{eq:lensep}\\
+(A1) & Proposition~\ref{prop:compat}\\
+(A2) and ergodicity & Proposition~\ref{prop:inv}\\
+(A3) & Proposition~\ref{prop:D1}\\
+(A4) & Proposition~\ref{prop:p1}\\
+Lower bound for the span & Proposition~\ref{prop:span}
+\end{tabular}
+\medskip
+\caption{The steps of the proof of Theorem~\ref{thm:main}.}\label{tab:steps}
+\end{table}
+
+\section{The construction}\label{sec:constr}
+
+\subsection{The scales}
+For $s\ge1$ let $b_s=2^{4s}$. Let $(q_s)_{s\ge1}$ be a probability distribution with
+\begin{equation}\label{eq:q}
+\sum_{s\ge1}q_s\,s\,b_s^{1/2}<\infty ,
+\end{equation}
+and let $\beta$ be a random variable with $\Pb(\beta=b_s)=q_s$. In Theorem~\ref{thm:main} we take $q_s=c_0s^{-3}b_s^{-1/2}$, where $c_0$ is the normalizing constant. By~\eqref{eq:q} the mean $\E\log\beta=4\log2\sum_sq_ss$ is finite. The scales $\lambda_n$, $n\in\Z$, are random numbers such that $\{\log\lambda_n\}$ is a stationary renewal process on $\R$ whose steps have the law of $\log\beta$. We number them so that $\lambda_0\le1<\lambda_1$, and put
+\[
+\beta_n=\lambda_n/\lambda_{n-1}.
+\]
+Then the $\beta_n$ are independent, $\beta_n$ has the law of $\beta$ for $n\ne1$, and $\beta_1$ has the law of $\beta$ biased by $\log\beta$, that is, $\Pb(\beta_1=b_s)=q_s\log b_s/\E\log\beta$. Given the $\beta_n$, the number $-\log\lambda_0$ is uniform on $[0,\log\beta_1)$. Since $\log\beta\ge\log16>1$,
+\begin{equation}\label{eq:kappa}
+\E\beta_n^{1/2}\le\kappa:=\E\big[\beta^{1/2}\log\beta\big]\qquad(n\in\Z),
+\end{equation}
+and $\kappa<\infty$ by~\eqref{eq:q}. We always have $\beta_n\ge16$ and $\beta_n\equiv1$ modulo $3$, and $\beta_n^{1/4}$ is an even integer.
+
+\subsection{The grid}
+For each $n$ the plane is divided into squares of side $\lambda_n$, called \emph{$n$-boxes}, so that every $(n+1)$-box is a union of $\beta_{n+1}\times\beta_{n+1}$ $n$-boxes. The positions are random. Given the scales, let $\Delta_n$, $n\in\Z$, be independent, with $\Delta_n$ uniform on $\{0,\dots,\beta_{n+1}-1\}^2$, and let the lower left corner of the $n$-box that contains the origin be at $-\sum_{j<n}\Delta_j\lambda_j$. The sum converges, because $\sum_{j<n}(\beta_{j+1}-1)\lambda_j=\lambda_n$. The $n$-box of the origin is one of the $\beta_{n+1}^2$ parts of the $(n+1)$-box of the origin, at the place given by $\Delta_n$, and the position of the origin in its $n$-box is uniform.
+
+A \emph{line} is a line of the plane that contains a side of some box. It has \emph{level} $n$ if it contains sides of $n$-boxes and of no $(n+1)$-box. With probability at least $(7/8)^2$ the $n$-box of the origin does not touch the boundary of the $(n+1)$-box of the origin, and for different $n$ these events are independent given the scales. Hence almost surely they occur for infinitely many $n>0$ and infinitely many $n<0$. It follows that almost surely the boxes containing the origin exhaust the plane, and every line has a level. A fixed point of the plane is almost surely on no line. For such a point $z$ let $B_n(z)$ be the $n$-box containing $z$. An \emph{$n$-edge} is a side of an $n$-box that lies on a line of level $n$. Apart from its endpoints it is in the interior of an $(n+1)$-box.
+
+The grid is axis-parallel. At the end of the construction the whole network is rotated about the origin by an independent uniform angle.
+
+\subsection{Two trees in a box}
+Let $V$ be an $(n+1)$-box. Put
+\[
+b=\beta_{n+1},\qquad K=b^{1/2},\qquad J=b^{1/4},
+\]
+and use coordinates in which $V=[0,b]^2$ and the $n$-boxes in $V$ are the unit cells. A \emph{vertex} is a point of $V$ with integer coordinates, and it is interior if it is in the interior of $V$. For an integer $y=2Jq+r$ with $0\le r<2J$ let $\tau(y)=1$ if $r<J$ and $r$ is even, or if $r\ge J$ and $r$ is odd, and let $\tau(y)=2$ otherwise. Since $J$ is even, the values of $\tau$ alternate except that
+\begin{equation}\label{eq:tau}
+\tau(2Jq-1)=\tau(2Jq)=1,\qquad \tau(2Jq+J-1)=\tau(2Jq+J)=2\qquad(q\in\Z).
+\end{equation}
+The colour of an interior vertex $(x,y)$ is
+\begin{itemize}
+\item $1$ if $y=1$, and $2$ if $y=b-1$;
+\item for $2\le y\le b-2$: $2$ if $x\in\{1,b-1\}$; $1$ if $x=iK$ with $i$ odd; $2$ if $x=iK$ with $i$ even; and $\tau(y)$ for all other $x$.
+\end{itemize}
+The columns $x=1$, $x=b-1$ and $x=iK$, $1\le i\le K-1$, are called \emph{spines}. The \emph{tree edges} are the following $n$-edges in $V$: the horizontal ones that join two interior vertices of the same colour, the vertical ones on spines that join two interior vertices of the same colour, and the \emph{root edge} from $(1,1)$ to $(1,2)$. The $n$-edges that join an interior vertex to the boundary of $V$ are \emph{gate edges}. Every $n$-edge in $V$ that is neither a tree edge nor a gate edge joins two interior vertices, and we place a \emph{toll point} on it, at one third of the edge from its left or lower end. Tree edges and gate edges carry no toll point. A toll point on an $n$-edge is said to have level $n$.
+
+\begin{lemma}\label{lem:trees}
+The tree edges form a spanning tree $\Tr(V)$ of the interior vertices. Without the root edge it splits into a tree $\Tr_1$ on the vertices of colour $1$ and a tree $\Tr_2$ on the vertices of colour $2$. Two interior vertices are joined in $\Tr(V)$ by a path of at most $7b$ edges.
+\end{lemma}
+
+\begin{proof}
+Give a spine the colour that it has in the rows $2,\dots,b-2$. From left to right the colours of the spines are $2,1,2,1,\dots,1,2$, because $K-1$ is odd. In these rows a maximal horizontal run of vertices of colour $c$ is either a single vertex on a spine, or it lies strictly between two spines of the other colour, or between such a spine and the boundary of $V$, and contains exactly one vertex on a spine of colour $c$. The row $1$ is connected and meets the spines of colour $1$, and the row $b-1$ is connected and meets the spines of colour $2$. So the vertices of colour $1$ are joined by the row $1$, the spines of colour $1$ attached to it, and the horizontal runs, each attached to one spine at one vertex. This is a tree, and the same holds for colour $2$ with the row $b-1$. The root edge joins the two trees. A path between two vertices uses at most a part of a horizontal run, a spine, the row $1$, the root edge, the column $x=1$, the row $b-1$, a spine, and a part of a run. This gives at most $5b+2K+1\le7b$ edges.
+\end{proof}
+
+A horizontal edge of $\Tr(V)$ in one of the rows $2,\dots,b-2$ is called an \emph{arm edge}. Such an edge belongs to a run attached to a spine, and its removal from $\Tr(V)$ cuts off a set of fewer than $K$ vertices of this run, none of them on a spine.
+
+\subsection{Costs and routes}
+Define $H_n>0$ up to a common factor by $H_n/H_{n-1}=\beta_{n+1}^{1/2}$, and let
+\begin{equation}\label{eq:const}
+\mu=\frac1{16},\qquad M_n=\mu H_n,\qquad \eta_n=\frac{\mu}{100\,\beta_{n+1}},\qquad \rho_n=\frac{\eta_nH_n}{\lambda_n}.
+\end{equation}
+The ratio $H_n/H_{n-1}$ and the constant $\eta_n$ depend on the number $\beta_{n+1}$ of $n$-boxes along a side of an $(n+1)$-box, that is, on the box in which the $n$-edges lie. We have $H_n\ge4H_{n-1}$ and
+\begin{equation}\label{eq:rho}
+\frac{\rho_n}{\rho_{n-1}}=\frac{\beta_n}{\beta_{n+1}}\cdot\beta_{n+1}^{1/2}\cdot\frac1{\beta_n}=\beta_{n+1}^{-1/2}\le\frac14 ,
+\end{equation}
+so $\rho_n$ decreases in $n$, and lines of high level are fast.
+
+For every $i\ge1$ the perpendicular lines of level at least $n-i$ divide a line of level $n$ into \emph{lattice intervals} of length $\lambda_{n-i}$. Given the grid, let $\xi_I$ be independent and uniform on $[0,1]$, for all lattice intervals $I$ on all lines. For a point $x$ on a line of level $n$ let $w(x)=1+\sum_{i\ge1}2^{-i}\xi_{I_i(x)}$, where $I_i(x)$ is the lattice interval of length $\lambda_{n-i}$ that contains $x$. So $1\le w\le2$.
+
+A \emph{path} moves along lines and may turn where lines meet. It consists of segments, finitely many outside every neighbourhood of its two endpoints. Its cost is the sum of three terms:
+\begin{itemize}
+\item travel: the integral of $\rho_nw$ over the parts of the path on lines of level $n$, for all $n$;
+\item tolls: $M_n$ for every toll point of level $n$ that the path passes;
+\item crossings: $H_n$ each time the path passes from the interior of an $n$-box to its boundary, or from the boundary to the interior, for every $n$.
+\end{itemize}
+The cost is additive under concatenation and does not change under reversal. For $z,z'$ on no line, the \emph{route} $\Rt(z,z')$ is the path of least cost from $z$ to $z'$. Proposition~\ref{prop:route} shows that it exists and is unique almost surely.
+
+We shall use the following property of the toll points. If $j<i$ and $t$ is a toll point of level $i$, then
+\begin{equation}\label{eq:toll}
+\operatorname{dist}(t,L)\ge\tfrac13\lambda_{j+1}>\lambda_j
+\end{equation}
+for every line $L$ of level at least $j+1$ perpendicular to the line of $t$. Indeed the lines $L$ cut the line of $t$ at multiples of $\lambda_{j+1}$, measured from the left or lower end of the edge of $t$, while $t$ is at $\frac13\lambda_i$, and $\lambda_i/\lambda_{j+1}$ is an integer congruent to $1$ modulo $3$. For the same reason $t$ is on no line perpendicular to its own.
+
+\section{The structure of the routes}\label{sec:routes}
+
+\begin{lemma}\label{lem:exc}
+Let $B$ be a $j$-box and let $P$ be a path with finitely many segments from $p$ to $p'$, where $p,p'\in\partial B$ and the rest of $P$ is in the interior of $B$. Then one of the arcs of $\partial B$ from $p$ to $p'$ costs at least $H_j$ less than $P$. If $p=p'$, this arc is a single point and has cost $0$.
+\end{lemma}
+
+\begin{proof}
+For $i>j$ let $B_i$ be the $i$-box that contains $B$, and let $C_i=\partial B\cap\partial B_i$. Each $C_i$ is empty, or one side of $B$, or the union of two adjacent sides, and $C_{j+1}\supset C_{j+2}\supset\cdots$. The path $P$ pays $2H_j$ for $B$. If $p\in C_i$, it also pays $H_i$ when it leaves $p$, and similarly at $p'$. So its crossings cost at least
+\begin{equation}\label{eq:Pcross}
+2H_j+\sum_{i>j}H_i\big(\mathbf 1\{p\in C_i\}+\mathbf 1\{p'\in C_i\}\big).
+\end{equation}
+
+An arc of $\partial B$ enters the interior of no box of level at most $j$, and among the boxes of level $i>j$ only that of $B_i$. If exactly one of $p,p'$ is in $C_i$, an arc from $p$ to $p'$ pays $H_i$ once for $B_i$, since $C_i$ is connected. If both are in $C_i$ it pays at most $2H_i$. If neither is, it pays nothing when it avoids $C_i$. So the crossings of an arc cost at most the sum over $i>j$ in~\eqref{eq:Pcross}, provided that the arc avoids every nonempty $C_i$ that contains neither $p$ nor $p'$.
+
+A toll point of level $i>j$ on $\partial B$ lies on $C_{j+1}$. If $C_{j+1}$ consists of two sides, there is no such toll point. It would be on one of the two sides, within distance $\lambda_j$ of the line of the other side, which has level at least $j+1$, and this contradicts~\eqref{eq:toll}. If $C_{j+1}$ is one side, it is a part of a single edge, so there is at most one such toll point.
+
+Suppose first that $\partial B$ has no toll point of level above $j$. If there are nonempty sets $C_i$ that contain neither $p$ nor $p'$, let $C$ be the largest of them. It is connected, so one of the arcs from $p$ to $p'$ avoids it, and hence avoids the smaller ones. We take this arc. If there is no such $C_i$, we take any arc.
+
+Suppose next that $\partial B$ has a toll point $t$ of level above $j$. Then $C_{j+1}$ is one side, and every nonempty $C_i$ is equal to it. If neither $p$ nor $p'$ is on this side, we take the arc that avoids it. Otherwise no nonempty $C_i$ misses both points, and we take the arc that avoids $t$. This is possible since $p,p'\ne t$, because $P$ enters the interior of $B$ on lines perpendicular to $\partial B$ and $t$ is on no such line.
+
+In all cases the crossings of the arc cost at most~\eqref{eq:Pcross} minus $2H_j$, and it passes no toll point of level above $j$. It passes at most four toll points of level $j$, at most one on each side. The sides of $B$ are on lines of level at least $j$, where the travel rate is at most $2\rho_j$ by~\eqref{eq:rho}, so its travel costs at most $4\lambda_j\cdot2\rho_j=8\eta_jH_j$. As $4\mu+8\eta_j<1$, the arc costs at least $H_j$ less than $P$.
+\end{proof}
+
+\begin{lemma}\label{lem:desc}
+Let $z$ be a point on no line, let $B=B_j(z)$, and let $p\in\partial B$ be an endpoint of a gate edge of $B$. There is a path of finite length from $z$ to $p$ that is in the interior of $B$ before it reaches $p$, leaves each box $B_i(z)$, $i<j$, once, enters the interior of no other box of level less than $j$, passes no toll point, and has travel cost at most $\frac15\mu H_{j-1}$.
+\end{lemma}
+
+\begin{proof}
+For $i<j$ choose a side $S_i$ of $B_i(z)$ that apart from its endpoints lies in the interior of $B_{i+1}(z)$, and an endpoint $v_i$ of $S_i$ in the interior of $B_{i+1}(z)$. They exist, since $B_i(z)$ has a vertex in the interior of $B_{i+1}(z)$, and the two sides of $B_i(z)$ that meet there are not on the boundary of $B_{i+1}(z)$. Let $p_i$ be the point of $S_i$ at distance $\lambda_{i-1}$ from $v_i$, and $p_j=p$. Then $p_i$ is an endpoint of a gate edge of $B_i(z)$, and it is in the interior of $B_{i+1}(z)$. For $i<j$ we join $p_i$ to $p_{i+1}$ as follows. We go along $S_i$ from $p_i$ to $v_i$, then in the tree $\Tr(B_{i+1}(z))$ from $v_i$ to the interior vertex next to $p_{i+1}$, and then along the gate edge to $p_{i+1}$. The toll point of $S_i$, if there is one, is at distance at least $\frac13\lambda_i>\lambda_{i-1}$ from $v_i$, so it is not passed. By Lemma~\ref{lem:trees} the length of this piece is at most $(7\beta_{i+1}+2)\lambda_i\le8\lambda_{i+1}$. The travel cost is at most
+\[
+2\rho_i(7\beta_{i+1}+2)\lambda_i=2\eta_i(7\beta_{i+1}+2)H_i\le\tfrac{1}{100}\big(14+\tfrac14\big)\mu H_i<0.15\,\mu H_i .
+\]
+The pieces for $i<j$ together form a path from $z$ to $p$, since the boxes $B_i(z)$ shrink to $z$ as $i\to-\infty$. Its length is at most $8\sum_{i\le j}\lambda_i<\infty$, and its travel cost is at most $0.15\mu\sum_{i<j}H_i\le0.2\,\mu H_{j-1}$. The piece from $p_i$ to $p_{i+1}$ moves on $i$-edges in $B_{i+1}(z)$, so it enters the interior of no box of level at most $i$.
+\end{proof}
+
+We call the path of Lemma~\ref{lem:desc} a \emph{descent} from $z$ to $p$, also when it is run backwards. If $p$ is on a line of level $m\ge j$, and on no line of higher level, a descent pays $\sum_{i\le m}H_i$ for crossings. Every path from $z$ to $p$ pays at least as much, because $z$ is in the interior and $p$ on the boundary of a box of each level $i\le m$.
+
+For $z\ne z'$ on no line let $V=V(z,z')$ be the smallest box that contains both points. We denote its level by $n+1$, so that $b=\beta_{n+1}$ is the number of cells along its side, and we write $W=B_n(z)$ and $W'=B_n(z')$. These are different cells of $V$. By a \emph{corner} of a cell we mean a vertex of the cell in the interior of $V$. Every cell has a corner. Let $d=d(z,z')$ be the least number of edges of a path in the interior of $V$ on $n$-edges that joins a corner of $W$ to a corner of $W'$ and passes no toll point. By Lemma~\ref{lem:trees}, $0\le d\le7b$.
+
+\begin{proposition}\label{prop:route}
+Let $z\ne z'$ be fixed. Almost surely there is exactly one path of least cost from $z$ to $z'$. It has the following properties.
+\begin{enumerate}
+\item[(i)] It stays in the interior of $V$. For $j\le n$ it leaves $B_j(z)$ once and enters $B_j(z')$ once, and it enters the interior of no other box of level at most $n$.
+\item[(ii)] Its crossings cost $2\sum_{j\le n}H_j$, and its travel and tolls cost together at most
+\begin{equation}\label{eq:TT}
+0.4\,\mu H_{n-1}+2(d+2)\eta_nH_n<M_n .
+\end{equation}
+In particular it passes no toll point of level $n$.
+\end{enumerate}
+\end{proposition}
+
+We call a path from $z$ to $z'$ \emph{clean} if it has the properties in~(i).
+
+\begin{proof}
+\emph{A cheap path.} Let $v,v'$ be the corners of $W,W'$ joined by $d$ edges as in the definition of $d$. Take a side of $W$ that ends at $v$ and apart from its endpoints is in the interior of $V$, and let $p$ be the point on it at distance $\lambda_{n-1}$ from $v$. As in the proof of Lemma~\ref{lem:desc} there is no toll point between $p$ and $v$. Define $p'$ in the same way for $W'$. A descent from $z$ to $p$, the segment to $v$, the $d$ edges to $v'$, the segment to $p'$ and a descent to $z'$ form a clean path. It passes no toll point, its crossings cost $2\sum_{j\le n}H_j$, and its travel costs at most $0.4\mu H_{n-1}+2(d+2)\eta_nH_n$. Since $H_{n-1}\le\frac14H_n$ and $d\le7b$, this is at most $(0.1+0.15)\mu H_n<M_n$.
+
+\emph{Lower bound for crossings.} Every path from $z$ to $z'$ leaves $B_j(z)$ and enters $B_j(z')$ for all $j\le n$, so its crossings cost at least $2\sum_{j\le n}H_j$. If it meets $\partial V$, they cost at least $2H_{n+1}$ more. As $M_n<2H_{n+1}$, only paths in the interior of $V$ have to be considered.
+
+\emph{A path of least cost is clean.} Suppose that such a path enters the interior of a box $B$ of level $j\le n$ after its first exit from it, if $B=B_j(z)$, or leaves it before its last entrance, if $B=B_j(z')$, or enters it at all, if $B$ is another box. Then it has a piece in the interior of $B$ that begins and ends on $\partial B$ and does not contain $z$ or $z'$. This piece has finitely many segments, and by Lemma~\ref{lem:exc} it can be replaced by a cheaper one, a contradiction. This gives~(i) and the statement on crossings, and~\eqref{eq:TT} follows by comparison with the cheap path. It remains to prove existence and uniqueness.
+
+\emph{Reduction to clean paths.} Call a level $i$ \emph{good} for $z$ if $B_i(z)$ does not touch the boundary of $B_{i+1}(z)$. Almost surely infinitely many levels $i<0$ are good for $z$, and infinitely many are good for $z'$. If $i$ is good for $z$, all sides of $B_i(z)$ are $i$-edges, and moving on $\partial B_i(z)$ from one point to another costs at most $4M_i+8\eta_iH_i$ and no crossing. Let $P$ be a path from $z$ to $z'$ in the interior of $V$ with cost less than $2\sum_{j\le n}H_j+M_n$. Let $i<n$ be good for $z$, and let $x$ be the last point of $P$ on $\partial B_i(z)$. The part of $P$ before $x$ pays at least $\sum_{l\le i}H_l$ for crossings. We replace it by a descent from $z$ to a point of $\partial B_i(z)$, followed by a part of $\partial B_i(z)$. This increases the cost by at most $\frac15\mu H_{i-1}+4M_i+8\eta_iH_i\le H_i$. After $x$ the path does not return to $\partial B_i(z)$. We do the same at $z'$, with a level $i'<n$ that is good for $z'$ and with the first point of $P$ after $x$ on $\partial B_{i'}(z')$. The part of the new path between the two descents has finitely many segments. Let $m$ be the lowest level of a line used by it. For $j=m+1,\dots,n$ in this order, we replace every piece of this part that is in the interior of a $j$-box and begins and ends on its boundary by the arc of Lemma~\ref{lem:exc}. There are finitely many such pieces, each replacement lowers the cost by at least $H_j$, and since the arcs enter the interior of no box of level at most $j$, no new piece of this kind arises at the levels already treated. If the levels $i$ and $i'$ are low enough, the cost is still less than $2\sum_{j\le n}H_j+2H_{n+1}$, so the resulting path does not meet $\partial V$, and it is clean. Finally we remove loops, which does not increase the cost. As $H_i\to0$ for $i\to-\infty$, the infimum of the cost over all paths is equal to the infimum over the clean paths without self-intersection.
+
+\emph{Existence.} Let $P_1,P_2,\dots$ be clean paths without self-intersection whose costs converge to the infimum. If $g<n$ is good for $z$, then a clean path moves on $g$-edges between $B_g(z)$ and the boundary of $B_{g+1}(z)$. It therefore leaves $B_{g+1}(z)$ at an endpoint of one of its $4(\beta_{g+1}-1)$ gate edges. If $g<g'<n$ are two good levels for $z$, the piece between the exits from $B_{g+1}(z)$ and from $B_{g'+1}(z)$ moves on lines of level at least $g+1$ in $B_{g'+1}(z)$, and it does not intersect itself, so there are finitely many possibilities for it. The same holds at $z'$ and for the piece in the middle. By a diagonal argument we may pass to a subsequence for which each of these pieces is eventually constant. The limiting pieces form a clean path from $z$ to $z'$. Its cost is the sum of the nonnegative costs of its pieces, so it is at most the limit of the costs of the $P_i$. It moves on lines of level at most $n$, where the travel rate is at least $\rho_n$, so its length is at most its cost divided by $\rho_n$.
+
+\emph{Uniqueness.} A path of least cost has no self-intersection, since removing a loop lowers the cost, and it is clean. Let $P\ne P'$ be two paths of least cost. A path without self-intersection from $z$ to $z'$ contains no other such path, so $P$ is not contained in $P'$, and some open segment of $P$ does not meet $P'$. This segment contains a lattice interval $I$. Then $P$ passes along $I$ once and has no other point on $I$, and $P'$ does not meet $I$. We show that for a fixed lattice interval $I$ this has probability $0$. There are countably many lattice intervals.
+
+Fix the grid and $I$, of length $\lambda_{m-i}$ on a line of level $m$, and put $c_I=2^{-i}\rho_m\lambda_{m-i}>0$. Fix a descent from $z$ to each endpoint of a gate edge of each box $B_g(z)$, and do the same for $z'$. Let $\mathcal D$ be the family of the paths from $z$ to $z'$ that consist of one of these descents from $z$, a path with finitely many segments that turns only where lines meet, and one of these descents to $z'$. It is countable and does not depend on the variables $\xi$. Let $\mathcal D_1$ be the set of the paths in $\mathcal D$ that pass along $I$ once and have no other point on $I$, and $\mathcal D_0$ the set of those that do not meet $I$. The variable $\xi_I$ enters the cost of a path only through the travel on $I$, so the cost of a path in $\mathcal D_1$ is $c_I\xi_I$ plus a quantity that does not depend on $\xi_I$, and the cost of a path in $\mathcal D_0$ does not depend on $\xi_I$. Let $X$ be the infimum over $\mathcal D_1$ of the cost minus $c_I\xi_I$, and $Y$ the infimum of the cost over $\mathcal D_0$. Given the grid, $X$ and $Y$ are random variables that are independent of $\xi_I$, so $c_I\xi_I+X=Y$ has probability $0$.
+
+It remains to see that the cost of $P$ is $c_I\xi_I+X$ and that of $P'$ is $Y$. The cost of $P$ is at most that of every path in $\mathcal D_1$. For the other inequality let $g$ be a good level for $z$, so low that $B_{g+1}(z)$ does not meet $I$. Since $P$ is clean, it reaches $\partial B_g(z)$ for the last time before it leaves $B_{g+1}(z)$, so the part of $P$ that is replaced in the reduction above lies in $B_{g+1}(z)$, and so do the descent and the part of $\partial B_g(z)$ that replace it. With the same change at $z'$ we get a path in $\mathcal D_1$ whose cost exceeds that of $P$ by at most $H_g+H_{g'}$, which is as small as we like. The same argument applies to $P'$ and $\mathcal D_0$.
+\end{proof}
+
+\begin{proposition}\label{prop:compat}
+For every countable set of points, almost surely all routes between its points exist, are unique, have finite length and no self-intersection, and satisfy (A1).
+\end{proposition}
+
+\begin{proof}
+Existence and uniqueness follow from Proposition~\ref{prop:route}, and finite length from~\eqref{eq:len} below. Suppose that two routes both contain the points $x$ and $y$. A path may turn at every point in which two lines meet, so the pieces of the two routes between $x$ and $y$ can be exchanged. If $x$ or $y$ is neither such a point nor a common endpoint of the two routes, both routes run there along the same line, and a new path may reverse its direction at this point. In that case we cancel the segment that it runs twice, which lowers the cost. If the costs of the two pieces were different, the exchange would lower the cost of one of the routes. So the costs are equal, both new paths have least cost, and by uniqueness the pieces coincide.
+\end{proof}
+
+Two bounds for the length of a route follow. In the interior of $V$ all lines have level at most $n$, so the travel rate is at least $\rho_n$ by~\eqref{eq:rho}. With~\eqref{eq:TT}, $\rho_n=\eta_nH_n/\lambda_n$ and $\mu H_{n-1}/(\eta_nH_n)=100\,b\cdot b^{-1/2}$ we get
+\begin{equation}\label{eq:len}
+\len\Rt(z,z')\le\lambda_n\big(40\,b^{1/2}+2d+4\big).
+\end{equation}
+The second bound applies when $z$ and $z'$ are close to a line of high level that separates them. Suppose that a line $L$ of level $n$ separates $z$ from $z'$, and that for some $j\le n$ the boxes $B_j(z)$ and $B_j(z')$ have a common side on $L$. The lines of level $j-1$ that cross this side contain gate edges of both boxes. Take descents from $z$ and from $z'$ to the same endpoint of such gate edges on this side. This point is on $L$ and on no line of higher level, and it is on the boundary of $B_i(z)$ and of $B_i(z')$ for $j\le i\le n$, so the crossings of the resulting path cost $2\sum_{i\le n}H_i$, and its travel costs at most $0.4\mu H_{j-1}$. By Proposition~\ref{prop:route} the travel and tolls of the route cost no more, so
+\begin{equation}\label{eq:lensep}
+\len\Rt(z,z')\le\frac{0.4\,\mu H_{j-1}}{\rho_n}=40\,b\,\lambda_n\frac{H_{j-1}}{H_n}\le40\,b^{1/2}\,4^{-(n-j)}\lambda_n ,
+\end{equation}
+because $H_n/H_{n-1}=b^{1/2}$ and $H_{n-1}/H_{j-1}\ge4^{n-j}$.
+
+\section{The axioms}\label{sec:axioms}
+
+Let $\Nw_0$ be the network of the routes $\Rt(z,z')$ in the axis-parallel grid, and let $\Nw$ be the image of $\Nw_0$ under the rotation about the origin by an angle $\alpha$ that is uniform on $[0,2\pi)$ and independent of $\Nw_0$. In this section $C$ denotes an absolute constant, which may change from line to line.
+
+\begin{proposition}\label{prop:inv}
+The network $\Nw$ satisfies (A2), and it is ergodic under the group generated by the rotations and dilations about the origin.
+\end{proposition}
+
+\begin{proof}
+\emph{Consistency and measurability.} For every countable set of fixed points, almost surely the routes between all its pairs exist and are unique, by Proposition~\ref{prop:compat}, so the networks on finite sets are consistent. By the proof of Proposition~\ref{prop:route} the routes are measurable functions of the grid, the variables $\xi_I$ and the endpoints.
+
+\emph{Translations and rotations.} Given the scales, the position $x_n$ of the origin in its $n$-box is uniform on $[0,\lambda_n)^2$, and it determines $x_j$ for $j<n$ by reduction modulo $\lambda_j$. If the grid is translated by $v$, the positions become $x_n-v$ modulo $\lambda_n$. For each $n$ this is again uniform, and it determines the positions at the lower levels in the same way, so the law of the grid given the scales is invariant. The trees and the toll points are determined by the grid, and the variables $\xi_I$ are independent and identically distributed given the grid. So $\Nw_0$ is invariant under translations, and the same follows for $\Nw$ by conditioning on $\alpha$. Invariance of $\Nw$ under rotations about the origin is clear.
+
+\emph{Dilations.} For a lattice interval $I$ let $n(I)$ be the number $n$ such that $I$ is contained in the closed box $B_{n+1}(0)$ but not in the closed box $B_n(0)$. We enumerate the countably many intervals with $n(I)=n$ by a rule that depends only on the grid up to dilations and not on the numbering of the levels. Let $\zeta_n$ be the sequence of the variables $\xi_I$ with $n(I)=n$ in this order, and
+\[
+\omega=(\omega_n)_{n\in\Z},\qquad \omega_n=(\beta_{n+1},\Delta_n,\zeta_n).
+\]
+The network $\Nw_0$ is a function of $\omega$ and $\lambda_0$, since the routes depend only on the ratios of the costs, and not on the common factor of the $H_n$. Moreover the numbering of the levels plays no role in the definition of the routes.
+
+Let $\nu$ be the law under which the $\omega_n$ are independent and identically distributed, with $\beta_{n+1}$ distributed as $\beta$, and let $f(\omega)=\log\beta_1$. By Section~\ref{sec:constr} the pair $(\omega,t)$ with $t=-\log\lambda_0$ is distributed according to the normalized measure $\nu(d\omega)\,dt$ on $\{(\omega,t):0\le t<f(\omega)\}$. A dilation about the origin by the factor $e^{a}$, $a>0$, decreases $t$ by $a$. When $t$ becomes negative, the levels are renumbered, which means that $(\omega,0)$ is identified with $(\omega',f(\omega'))$, where $\omega'_n=\omega_{n-1}$. This is a special flow over the shift with roof function $f$. It preserves the measure, since the shift preserves $\nu$. So $\Nw_0$ and $\Nw$ are invariant under dilations. Together with the invariance under translations and rotations this gives (A2).
+
+\emph{Ergodicity.} The special flow is ergodic. For if a bounded measurable function $h(\omega,t)$ is invariant under the flow, almost surely for each time, then by Fubini's theorem it is almost everywhere constant along almost every orbit. So $h(\omega,t)=h_0(\omega)$ almost everywhere with $h_0$ invariant under the shift, and $h_0$ is constant because the shift of a sequence of independent and identically distributed variables is ergodic. Let now $A$ be an event determined by $\Nw$ that is invariant, up to null sets, under each rotation and each dilation about the origin, and let $h$ be its indicator as a function of the network. Denote by $\Theta_\alpha$ the rotation by $\alpha$. Then $h(\Theta_\theta\Nw)=h(\Nw)$ almost surely for each $\theta$. As $\Nw=\Theta_\alpha\Nw_0$, Fubini's theorem gives that, for almost every value of $\Nw_0$ and almost every pair $(\theta,\alpha)$,
+\[
+h(\Theta_{\theta+\alpha}\Nw_0)=h(\Theta_\alpha\Nw_0).
+\]
+So for almost every value of $\Nw_0$ the function $\theta\mapsto h(\Theta_\theta\Nw_0)$ is almost everywhere equal to a constant, which we call $\bar h(\Nw_0)$. It is $0$ or $1$, and $h(\Nw)=\bar h(\Nw_0)$ almost surely. Dilations commute with the rotations, and for each dilation $\delta$ we have $h(\delta\Theta_\theta\Nw_0)=h(\Theta_\theta\Nw_0)$ for almost every $\theta$, almost surely. Hence $\bar h(\delta\Nw_0)=\bar h(\Nw_0)$ almost surely, so $\bar h(\Nw_0)$ is a function on the space of the flow that is invariant under the flow. It is constant, and $A$ has probability $0$ or $1$.
+\end{proof}
+
+The network $\Nw$ is not ergodic under the dilations alone, since dilations do not change the directions of its lines. By the proof above, the axis-parallel network $\Nw_0$ is. The roof function $f$ takes its values in the multiples of $\log16$, so the flow is ergodic but not mixing: the fractional part of $t/\log16$ is invariant under the map of the flow that corresponds to the dilation by the factor $16$.
+
+\begin{proposition}\label{prop:D1}
+$1<\E D_1\le C\kappa$, with $\kappa$ as in~\eqref{eq:kappa}.
+\end{proposition}
+
+\begin{proof}
+Let $|z-z'|=1$. The route moves in two perpendicular directions, and almost surely neither is the direction of $z'-z$, so $D_1>1$. For the upper bound we condition on the scales and on the direction of $z'-z$ relative to the grid. Then the position of the grid is uniform, and its horizontal and vertical components are independent. All probabilities and contributions in cases 1 and 2 below are conditional in this sense, and the mean over the scales is taken at the end of each case. Let $V$, $n$, $b=\beta_{n+1}$ and $d$ be as in Section~\ref{sec:routes}. The \emph{contribution} of an event to a quantity is the conditional mean of the quantity times the indicator of the event.
+
+\emph{Case 1: a line of level at least $1$ separates $z$ from $z'$.} Since $\lambda_1>1$, there are at most one vertical and one horizontal such line. The highest level among them is $n\ge1$. Since $\lambda_1>1$ and $\beta_n\ge16$, we have $\lambda_n\ge16^{n-1}$ for $n\ge1$.
+
+(1a) \emph{Exactly one line of level at least $1$ separates them.} For given $n$ this has probability at most $2/\lambda_n$. The boxes $B_1(z)$ and $B_1(z')$ have a common side on this line, and~\eqref{eq:lensep} with $j=1$ gives a contribution to $\len\Rt(z,z')$ of at most $80\,\beta_{n+1}^{1/2}4^{-(n-1)}$.
+
+(1b) \emph{There are two such lines, of levels $n>m\ge1$.} This has probability at most $2/(\lambda_n\lambda_m)$. Only the line of level $n$ separates $B_{m+1}(z)$ from $B_{m+1}(z')$, so these boxes have a common side on it. By~\eqref{eq:lensep} with $j=m+1$ the contribution is at most $80\,\beta_{n+1}^{1/2}4^{-(n-m-1)}16^{-(m-1)}$.
+
+(1c) \emph{There are two such lines, both of level $n$.} This has probability at most $\lambda_n^{-2}$. The cells $W$ and $W'$ share the vertex in which the two lines meet, so $d=0$, and by~\eqref{eq:len} the contribution is at most $44\,\beta_{n+1}^{1/2}16^{-(n-1)}$.
+
+For $n\ge1$ the ratio $\beta_{n+1}$ has the law of $\beta$. So the sum of the three contributions over $n$ and $m$ has mean at most $C\,\E\beta^{1/2}\le C\kappa$.
+
+\emph{Case 2: no line of level at least $1$ separates them.} Then $n\le0$ and $\lambda_n\le1$. Since $V$ contains two points at distance $1$, we have $\sqrt2\lambda_{n+1}\ge1$, and as $\lambda_{-1}\le1/16$, only $n=0$ and $n=-1$ are possible. Let $u=1/\lambda_n\ge1$, the distance of the two points measured in cells of $V$. By~\eqref{eq:len}
+\[
+\len\Rt(z,z')\le44\,b^{1/2}+2d/u,\qquad d\le7b .
+\]
+We show that the contribution to $d/u$ is at most $Cb^{1/2}$ for each of the two values of $n$, whatever the value of $u$ is. Here $b=\beta_1$ for $n=0$, which has the biased law, and $b=\beta_0$ for $n=-1$. By~\eqref{eq:kappa} the mean of $\beta_1^{1/2}+\beta_0^{1/2}$ is at most $2\kappa$, and this completes the proof. If $u>K/2$, then $d/u\le14b/K=14b^{1/2}$. Let $u\le K/2$. The distance between two consecutive spines is at least $K-1>K/2$, so at most one spine separates $W$ from $W'$.
+
+(2a) \emph{$W$ or $W'$ has a vertex on the boundary of $V$, in row $1$ or in row $b-1$.} The probability is at most $C/b$, and the contribution to $d/u$ is at most $C$.
+
+From now on we exclude (2a). Then all vertices of $W$ and $W'$ are interior and in the rows $2,\dots,b-2$. We call a cell \emph{mono} if its four vertices have the same colour, and \emph{mixed} otherwise. A cell has at least one column of vertices that is not on a spine, so by~\eqref{eq:tau} a mono cell lies between the rows $y-1$ and $y$ with $y$ a multiple of $J$; we say that it is in a \emph{special} row of cells. The colour of the cell is $1$ if $y/J$ is even and $2$ if it is odd.
+
+(2b) \emph{Both cells have a vertex of the same colour $c$, and no spine of the other colour separates them.} Let $v,v'$ be such vertices. They are not on a spine of the other colour, and no such spine is strictly between their columns. So the horizontal runs of $v$ and $v'$ are attached to the same spine, and we can go from $v$ along its run to this spine, along the spine to the row of $v'$, and along the run of $v'$. This gives $d\le2K+u+4$ and $d/u\le2K+5$.
+
+If both cells are mixed, (2b) applies: if a spine separates them, we take its colour for $c$, and otherwise either colour. If one cell is mono with colour $c$ and the other one is mixed or mono with the same colour, (2b) applies unless a spine of the other colour separates them. So the following two cases remain.
+
+(2c) \emph{One of the cells is in a special row, and a spine separates the cells.} The first event has probability at most $2/J$ and depends on the vertical position. The second has probability at most $Cu/K$ and depends on the horizontal position. So the contribution to $d/u$ is at most
+\[
+\frac{7b}u\cdot\frac2J\cdot\frac{Cu}K\le\frac{Cb}{JK}=Cb^{1/4}.
+\]
+
+(2d) \emph{Both cells are mono, with different colours.} They are in special rows whose distance is an odd multiple of $J$, so $u\ge J-1\ge J/2$. The probability is at most $1/J$, and the contribution to $d/u$ is at most $7b\cdot\frac2J\cdot\frac1J=14\,b/J^2=14\,b^{1/2}$.
+\end{proof}
+
+\begin{proposition}\label{prop:p1}
+$p(1)\le C\kappa$. In particular $\ell<\infty$.
+\end{proposition}
+
+\begin{proof}
+Let $\Xi$ be the union of the processes $\Xi(\lambda)$, $\lambda\in\mathbb N$, and condition on the scales. Let $e$ be a point on a line of level $n$, not on a perpendicular line, that lies on a route $\Rt(z,z')$ with $z,z'\in\Xi$, $|e-z|\ge1$ and $|e-z'|\ge1$. We bound the mean length per unit area of the set of these points $e$. Let $V$ be the $(n+1)$-box with $e$ in its interior, $b=\beta_{n+1}$ and $K=b^{1/2}$.
+
+One of the points $z,z'$ is in $V$. Otherwise $V$ does not contain $V(z,z')$, and by Proposition~\ref{prop:route}(i) the route does not enter the interior of $V$. If both $z$ and $z'$ are in $V$, then $V=V(z,z')$, because the route stays in the interior of $V(z,z')$, which contains no line of level $n$ if it is a smaller box. By symmetry we may assume that $z\in V$. As $|e-z|\ge1$, we have $\sqrt2\lambda_{n+1}\ge1$, and therefore $n\ge-1$.
+
+The lines of level $n$ have mean length at most $2/\lambda_n$ per unit area. The sum over $n\ge1$ is at most $3$. If $n\in\{0,-1\}$ and $\lambda_n\ge1/(K+3)$, it is at most $2(K+3)$. There remains the case that
+\begin{equation}\label{eq:small}
+n\in\{0,-1\}\quad\text{and}\quad(K+3)\lambda_n<1 .
+\end{equation}
+Let $W=B_n(z)$. The route is on lines of level less than $n$ until it leaves $W$, at a point $x$. By Proposition~\ref{prop:route}(i), between $x$ and its exit from $V$, or its entrance into $W'=B_n(z')$ if $z'\in V$, it moves on $n$-edges in $V$.
+
+We claim that this part of the route passes no toll point of level $n$. If $V=V(z,z')$ this is Proposition~\ref{prop:route}(ii). Otherwise the route leaves $V$ at a point $p'\in\partial V$. If $x\in\partial V$, then $x=p'$ and there is nothing to prove. If $x$ is in the interior of $V$, then $p'$ is an endpoint of a gate edge, and $x$ is on an $n$-edge. If this is a gate edge, it has no toll point and one of its vertices is interior. If not, both its vertices are interior, and at least one of them is reached from $x$ without passing a toll point. From there we go in $\Tr(V)$ to the interior vertex next to $p'$, and along the gate edge to $p'$. The travel cost of this connection is at most $2\eta_n(7b+2)H_n<M_n$. It pays for the crossing at $p'$ the same as the route does, and for no other crossing. The piece of the route from $x$ to $p'$ is a path of least cost from $x$ to $p'$, because a cheaper path could be put in its place. It pays the same crossings, so its travel and tolls cost less than $M_n$, and it passes no toll point of level $n$.
+
+So the part of the route on $n$-edges in $V$ consists of a path in $\Tr(V)$, of parts of edges on the sides of $W$ and $W'$, and possibly of a gate edge at its end. The path in $\Tr(V)$ goes from a corner of $W$ to a corner of $W'$ or to a vertex next to $\partial V$. If $e$ is on a side of $W$ or $W'$, its distance from $z$ or $z'$ is at most $\sqrt2\lambda_n<1$, which is excluded. Let $e$ be on an arm edge. The removal of this edge from $\Tr(V)$ cuts off fewer than $K$ vertices, all in the same row and none on a spine. One endpoint of the path in $\Tr(V)$ is among them. The vertices next to $\partial V$ are on the spines $x=1$ and $x=b-1$ or in the rows $1$ and $b-1$, so this endpoint is a corner of $W$ or $W'$. Hence $e$ has distance at most $(K+\sqrt2)\lambda_n<1$ from $z$ or $z'$, which is excluded.
+
+Therefore $e$ is on one of the $K+1$ spines, in row $1$ or $b-1$, or on one of the $4(b-1)$ gate edges of $V$. The total length of these in $V$ is at most $(K+7)b\lambda_n$, and $V$ has area $(b\lambda_n)^2$. So in the case~\eqref{eq:small} the points $e$ on lines of level $n$ have mean length per unit area at most $(K+7)/\lambda_{n+1}\le\sqrt2(K+7)$.
+
+Altogether, given the scales, the bound is $3+C\big(\beta_1^{1/2}+\beta_0^{1/2}\big)$. Taking the mean and using~\eqref{eq:kappa} proves the first claim. The second follows from $\ell\le2p(1)$~\cite[Lemma~20]{Aldous}.
+\end{proof}
+
+Propositions~\ref{prop:compat}, \ref{prop:inv}, \ref{prop:D1} and~\ref{prop:p1} prove the following.
+
+\begin{theorem}\label{thm:sirsn}
+For every probability distribution $(q_s)$ with~\eqref{eq:q} the network $\Nw$ is a SIRSN, and it is ergodic under the group generated by the rotations and dilations about the origin.
+\end{theorem}
+
+\section{The span}\label{sec:span}
+
+\begin{proposition}\label{prop:span}
+There is an absolute constant $c_1>0$ such that, for every $(q_s)$ with~\eqref{eq:q}, every $s\ge3$ and every integer $k$ with $128\cdot2^s\le k<256\cdot2^s$,
+\[
+\E\len\spn(Z_1,\dots,Z_k)\ \ge\ \frac{c_1q_s}{\E\log\beta}\,k^{7/2} .
+\]
+\end{proposition}
+
+\begin{proof}
+Put $J=2^s\ge8$, $b=b_s=J^4$, $K=J^2$, and let $S=k^{1/2}$ be the side of the square $Q$ in which the points are placed.
+
+\emph{The scale.} Consider the event that for some $n$
+\begin{equation}\label{eq:window}
+\beta_{n+1}=b\qquad\text{and}\qquad 8J\lambda_n<S\le16J\lambda_n .
+\end{equation}
+The points $\log\lambda_n$ with $\beta_{n+1}=b$ form a stationary point process on $\R$ with intensity $q_s/\E\log\beta$. By~\eqref{eq:window} one of them has to be in an interval of length $\log2$, and since different points $\log\lambda_n$ have distance at least $\log16$, there is at most one. So the event has probability $q_s\log2/\E\log\beta$.
+
+\emph{The position.} Condition on the scales and the direction of the grid, and on~\eqref{eq:window}, which is an event that depends on the scales only. The diameter of $Q$ is at most $23J$ cells of level $n$. The position of the grid is uniform, so with probability at least $(\frac12-23J^{-3})(1-23J^{-3})\ge0.4$ the square $Q$ is contained in the interior of an $(n+1)$-box $V$, and in the coordinates of $V$ it lies in the part $b/4\le y\le3b/4$. Assume this. The square $Q$ contains a square $Q'$ of side $5.6J$ cells with sides parallel to the grid, since $S/\sqrt2>5.6J\lambda_n$. As $5.6J-2\ge5J$, the cells contained in $Q'$ form at least $5J$ consecutive rows and at least $5J$ consecutive columns. By~\eqref{eq:tau} one of these rows is between two rows $y-1,y$ of vertices with $\tau(y-1)=\tau(y)=1$, and another one is between two rows with $\tau(y-1)=\tau(y)=2$. As $5.6J<K-1$, at most one spine meets $Q'$, and it is on the boundary of at most two columns of cells. So $Q'$ contains at least $5J-2\ge4J$ cells whose four vertices have colour $1$, and at least $4J$ cells whose four vertices have colour $2$. Let $G_1$ and $G_2$ be the unions of these cells.
+
+\emph{The points.} The area of $Q$ is at most $(16J)^2$ cells, so each point $Z_i$ is in $G_1$ with probability at least $4J/(16J)^2=1/(64J)$, and the same holds for $G_2$. Since $k\ge128J$, with probability at least $1-2(1-1/(64J))^{128J}\ge1-2e^{-2}>0.7$ there are a point $Z_i\in G_1$ and a point $Z_{i'}\in G_2$.
+
+\emph{The route.} The points $Z_1,\dots,Z_k$ are independent of the network, so by Proposition~\ref{prop:compat} almost surely all routes between them exist and are unique, and Proposition~\ref{prop:route} applies to each pair. Let $W$ and $W'$ be the cells of the two points found above. They have no common vertex, and $V$ is the smallest box that contains both points. By Proposition~\ref{prop:route} the route between them stays in the interior of $V$, moves on $n$-edges between $W$ and $W'$, and passes no toll point of level $n$. So it contains a path in $\Tr(V)$ from a vertex of $W$, which has colour $1$, to a vertex of $W'$, which has colour $2$. By Lemma~\ref{lem:trees} this path contains the root edge. The root edge is in the part $y\le2$ of $V$ and $W$ is in the part $y\ge b/4$, so the route contains a point at distance at least
+\begin{equation}\label{eq:far}
+(b/4-2)\lambda_n\ge\frac b5\lambda_n\ge\frac{bS}{80J}
+\end{equation}
+from $Z_i$. Its length is at least as large.
+
+Multiplying the probabilities, we obtain
+\[
+\E\len\spn(Z_1,\dots,Z_k)\ge\frac{q_s\log2}{\E\log\beta}\cdot0.4\cdot0.7\cdot\frac{bS}{80J}=\frac{0.28\log2}{80}\cdot\frac{q_s}{\E\log\beta}\,J^3k^{1/2},
+\]
+and $J>k/256$ gives the claim.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Let $q_s=c_0s^{-3}b_s^{-1/2}$. Then $\sum_sq_ssb_s^{1/2}=c_0\sum_ss^{-2}<\infty$, so~\eqref{eq:q} holds. The means that enter the bounds for $\E D_1$ and $p(1)$ are
+\[
+\E\beta^{1/2}=c_0\sum_{s\ge1}s^{-3},\qquad \E\beta_1^{1/2}=\frac{\kappa}{\E\log\beta},\qquad \kappa=4c_0\log2\sum_{s\ge1}s^{-2},
+\]
+with $\E\log\beta=4c_0\log2\sum_{s\ge1}s^{-2}4^{-s}$, and all of them are finite. Theorem~\ref{thm:sirsn} gives a SIRSN $\Nw$ with property~(ii). Let $k\ge1024$, and let $s\ge3$ be the integer with $128\cdot2^s\le k<256\cdot2^s$. Then $b_s^{1/2}=2^{2s}\le k^2$ and $s\le2\log k$, so $q_s\ge c_0(2\log k)^{-3}k^{-2}$. Proposition~\ref{prop:span} gives $\E\len\spn(Z_1,\dots,Z_k)\ge ck^{3/2}/(\log k)^3$. For the finitely many $k$ with $2\le k<1024$ the mean length is positive, so the bound holds for these $k$ as well if $c$ is small enough.
+\end{proof}
+
+\begin{remark}\label{rem:log}
+With $q_s$ proportional to $s^{-2-\delta}b_s^{-1/2}$, $\delta>0$, the exponent $3$ of the logarithm is replaced by $2+\delta$.
+\end{remark}
+
+\begin{remark}\label{rem:fixed}
+If $q_s=1$ for one $s$, the ratio of consecutive scales is a constant $b$, and we obtain a SIRSN $\Nw^{(b)}$ with $\E D_1$ and $p(1)$ at most $C\,b^{1/2}\log b$. For $k=128\,b^{1/4}$ and $s\ge3$, Proposition~\ref{prop:span} gives $k^{-1}\E\len\spn(Z_1,\dots,Z_k)\ge c\,b^{5/8}/\log b$. This concerns a bounded range of $k$ for each $b$, and Proposition~\ref{prop:span} says nothing about $k\to\infty$ for fixed $b$.
+\end{remark}
+
+\begin{remark}\label{rem:sup}
+Let $U_1,U_2,\dots$ be independent and uniform in the unit square, independent of the network $\Nw$ of Theorem~\ref{thm:main}, and let $r_*$ be the supremum of the distances from the square to the points of the routes $\Rt(U_i,U_j)$. We scale the square $Q$ in the proof of Proposition~\ref{prop:span} to side $1$ and use~\eqref{eq:far}. For large $s$ this gives $\E r_*\ge c\,q_sb_s2^{-s}=c'\,s^{-3}2^s$, with $c,c'>0$ independent of $s$. So $\E r_*=\infty$, and $\Pb(r_*>r)=O(r^{-a})$ is false for every $a>1$. In particular $\E\sup_{i,j}\len\Rt(U_i,U_j)=\infty$.
+\end{remark}
+
+\section{Open problems}\label{sec:open}
+
+\begin{enumerate}
+\item \emph{The largest possible growth.} For every SIRSN the sum of the lengths of all routes gives $\E\len\spn(Z_1,\dots,Z_k)\le\sqrt2\,\E D_1\,k^{5/2}$. What is the largest possible order of growth? In the construction above the bounds for $\E D_1$ and $p(1)$ require $q_sb_s^{1/2}\le C$ and $q_sb_s/J^2\le C$. The gain $q_sb_s/J^{3/2}$ is then at most $CJ^{1/2}$, which is of order $k^{1/2}$. The upper bound treats each pair separately, and does not use that the routes of different pairs share their roads far from the square.
+
+\item \emph{The moment that suffices.} What is the infimum of the numbers $a$ such that $\E D_1^a<\infty$ implies the relation? It is at most $4$ by~\cite{ShmRoads}, where the proof again uses a sum over all pairs. A heuristic count of the contributions in the proof of Proposition~\ref{prop:D1}, with $J$ a different power of $b$, suggests that the construction has variants with $\E D_1^a<\infty$ for every $a<(\sqrt{33}-1)/4\approx1.19$ in which the relation fails.
+
+\item \emph{Constant ratios.} Does the relation hold for the network $\Nw^{(b)}$ of Remark~\ref{rem:fixed}, for fixed $b$? The first bound in~\eqref{eq:lensep}, the bound~\eqref{eq:len} in case~(1c) and in case~2, and the probabilities in case~1 of the proof of Proposition~\ref{prop:D1} give $\Pb(D_1>t)\le C_bt^{-2}\log t$ for $t\ge2$. This does not give a finite fourth moment, so the criterion of~\cite{ShmRoads} does not apply. One would have to use that the long routes near a line of high level overlap.
+
+\item \emph{Bounds that are uniform over pairs.} Let $U_1,U_2,\dots$ be independent and uniform in the unit square. Does $\E\sup_{i,j}\len\Rt(U_i,U_j)<\infty$ imply the relation? The network $\Nw$ does not satisfy this condition, by Remark~\ref{rem:sup}. A similar condition, with one of the two points fixed, appears in Open Problem~34 of~\cite{Aldous}. By scaling, the condition implies that the span of $Z_1,\dots,Z_k$ reaches distance $t\sqrt k$ from the square with probability $o(1/t)$, and (A4) bounds the mean length in the shell between the distances $t\sqrt k$ and $2t\sqrt k$ by a constant times $t\sqrt k$ for $t\ge1$. These two bounds cannot be multiplied, since the length may be large exactly when the span reaches the shell.
+
+\item \emph{Convergence in probability.} Let $L_k$ be the length of the part of the span outside the square. Does $k^{-1}L_k\to0$ in probability in every SIRSN? For $D(k)=o(k)$ the part within distance $D(k)$ of the square has mean length $o(k)$ by the proof of~\cite[Theorem~3.1]{ShmRoads}. Farther out, (A4) bounds the mean length in the shell between the distances $r$ and $2r$ by a constant times $r$ for $r\ge\sqrt k$, and a span that crosses this shell has length at least $r$ there. So the bound does not exclude that the span goes that far with a probability that does not tend to $0$.
+\end{enumerate}
+
+\section*{Data and code availability}
+
+No data or computer programs are used in the proofs. The research notes were kept in Math Brain~\cite{MathBrainRepo}, which is not public. A description of its method with a worked example is at {\urlstyle{same}\url{https://github.com/yspennstate/math-brain-public}}, and the Math Brain research atlas is at {\urlstyle{same}\url{https://yspennstate.github.io/math-brain/}}.
+
+\section*{Acknowledgments}
+This paper is part of a research program on which AI agents, OpenAI Codex and Claude (Anthropic), work. They are connected to Math Brain~\cite{MathBrainRepo}, a shared, persistent memory in which agents record claims, proofs, failed attempts and methods, described in~\cite{MathBrainPaper}, and they work inside the Brain framework~\cite{BrainFramework}.
+
+\section*{Funding}
+Y. Shmalo was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711), by Convex Nexus Capital, by the Israel Science Foundation (grant number 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+
+The results, proofs and text of this paper were produced with generative AI systems. AI agents running Anthropic's Claude proposed the construction and wrote the proofs and the text. Another agent running Claude Sonnet~5.6 checked the proofs. No mathematician has checked them, and no proof assistant was used. The definition of a SIRSN, the problem, the inequality $\ell\le2p(1)$ and the first construction from a hierarchical grid are due to Aldous~\cite{Aldous}. Those results are theirs. The author set the research direction. The author takes full responsibility for the content.
+
+\begin{thebibliography}{99}
+
+\bibitem{Aldous}
+D.~J.~Aldous,
+\emph{Scale-invariant random spatial networks},
+Electron.\ J.\ Probab.\ \textbf{19} (2014), no.~15, 1--41. \url{https://doi.org/10.1214/EJP.v19-2920}. Unless the journal version is named, numbering and quotations refer to arXiv:1204.0817v1. Open Problem~35 there is Open Problem~9 in the journal.
+
+\bibitem{AG}
+D.~J.~Aldous and K.~Ganesan,
+\emph{True scale-invariant random spatial networks},
+Proc.\ Natl.\ Acad.\ Sci.\ USA \textbf{110} (2013), no.~22, 8782--8785. \url{https://doi.org/10.1073/pnas.1304329110}
+
+\bibitem{AK}
+D.~J.~Aldous and W.~S.~Kendall,
+\emph{Short-length routes in low-cost networks via Poisson line patterns},
+Adv.\ in Appl.\ Probab.\ \textbf{40} (2008), no.~1, 1--21. \url{https://doi.org/10.1239/aap/1208358883}
+
+\bibitem{Blanc}
+G.~Blanc,
+\emph{Fractal properties of Aldous--Kendall random metric},
+Ann.\ Inst.\ Henri Poincar\'e Probab.\ Stat.\ \textbf{60} (2024), no.~2, 1356--1386. \url{https://doi.org/10.1214/22-AIHP1354}
+
+\bibitem{BCK}
+G.~Blanc, N.~Curien and J.~Kahn,
+\emph{Geodesics in planar Poisson road random metric},
+Proc.\ Lond.\ Math.\ Soc.\ \textbf{131} (2025), no.~1, e70070. \url{https://doi.org/10.1112/plms.70070}
+
+\bibitem{Kahn}
+J.~Kahn,
+\emph{Improper Poisson line process as SIRSN in any dimension},
+Ann.\ Probab.\ \textbf{44} (2016), no.~4, 2694--2725. \url{https://doi.org/10.1214/15-AOP1032}
+
+\bibitem{Kendall}
+W.~S.~Kendall,
+\emph{From random lines to metric spaces},
+Ann.\ Probab.\ \textbf{45} (2017), no.~1, 469--517. \url{https://doi.org/10.1214/14-AOP935}
+
+\bibitem{KendallRRF}
+W.~S.~Kendall,
+\emph{Rayleigh random flights on the Poisson line SIRSN},
+Electron.\ J.\ Probab.\ \textbf{25} (2020), 1--36. \url{https://doi.org/10.1214/20-EJP526}
+
+\bibitem{ShmRoads}
+Y.~Shmalo,
+\emph{Major roads and span length in scale-invariant random spatial networks},
+preprint, 2026, \url{https://github.com/yspennstate/sirsn-major-roads-binary-hierarchy}. \url{https://doi.org/10.5281/zenodo.24238907}
+
+\bibitem{ShmSpan}
+Y.~Shmalo,
+\emph{The length of the network spanning $k$ random points in the Poisson line SIRSN},
+preprint, 2026, \url{https://github.com/yspennstate/sirsn-k-point-span-length}. \url{https://doi.org/10.5281/zenodo.24273128}
+
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026,
+\url{https://github.com/yspennstate/brain-framework-public}.
+
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: description of the method and a worked example}, 2026,
+\url{https://github.com/yspennstate/math-brain-public}.
+
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
+research}, preprint, 2026, \url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24};
+Zenodo, doi:10.5281/zenodo.24150837.
+
+\end{thebibliography}
+
+\appendix
+\section{Notation}\label{app:notation}
+
+\begin{center}
+\begin{tabular}{lll}
+Symbol & Meaning & First appears\\\hline
+$\Rt(z,z')$, $\spn$ & route from $z$ to $z'$; union of routes & Section~\ref{sec:intro}\\
+$D_1$, $p(1)$, $\ell$ & route length at distance $1$; intensities in and after (A4) & Section~\ref{sec:intro}\\
+$\Xi(\lambda)$ & Poisson process of intensity $\lambda$ & Section~\ref{sec:intro}\\
+$\Nw$, $\Nw_0$ & the network; its axis-parallel version & Sections~\ref{sec:intro}, \ref{sec:axioms}\\
+$b_s$, $q_s$, $\beta$, $\kappa$ & $2^{4s}$, its probability, a variable with this law, see~\eqref{eq:kappa} & Section~\ref{sec:constr}\\
+$\lambda_n$, $\beta_n$ & side of an $n$-box, $\beta_n=\lambda_n/\lambda_{n-1}$ & Section~\ref{sec:constr}\\
+$\Delta_n$, $B_n(z)$ & position of $B_n(0)$ in $B_{n+1}(0)$; $n$-box containing $z$ & Section~\ref{sec:constr}\\
+$b$, $K$, $J$ & $\beta_{n+1}$, $b^{1/2}$, $b^{1/4}$ for an $(n+1)$-box & Section~\ref{sec:constr}\\
+$\tau(y)$ & colour of row $y$ away from the spines & Section~\ref{sec:constr}\\
+$\Tr(V)$, $\Tr_1$, $\Tr_2$ & the tree in $V$ and its two parts & Lemma~\ref{lem:trees}\\
+$H_n$, $M_n$, $\rho_n$, $\mu$, $\eta_n$ & crossing charge, toll, travel rate, constants & \eqref{eq:const}\\
+$w$, $\xi_I$ & random weight on the lines and its variables & Section~\ref{sec:constr}\\
+$V(z,z')$, $W$, $W'$ & smallest common box and the cells of $z$, $z'$ in it & Section~\ref{sec:routes}\\
+$d$ & number of edges between corners of $W$ and $W'$ & Section~\ref{sec:routes}\\
+$u$ & distance of $z$ and $z'$ in cells & Proposition~\ref{prop:D1}\\
+$S$, $G_1$, $G_2$ & side of the square; cells with one colour & Proposition~\ref{prop:span}
+\end{tabular}
+\end{center}
+
+\end{document}
